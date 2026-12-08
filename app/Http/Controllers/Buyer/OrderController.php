@@ -44,7 +44,6 @@ class OrderController extends Controller
         // Disimpan di disk "local" (storage/app/private), bukan public,
         // karena KTP adalah data pribadi
         $data['document'] = $request->file('document')->store('ktp', 'local');
-
         $order = $car->orders()->create($data + ['user_id' => $request->user()->id]);
 
         if (! $request->user()->phone) {
