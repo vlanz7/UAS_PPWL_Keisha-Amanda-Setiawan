@@ -58,9 +58,8 @@ class OrderController extends Controller
     }
 
     public function export(Request $request)
-    {
+    {      
         $nama = 'pesanan-'.now()->format('Ymd-His').'.xlsx';
-
         return Excel::download(new OrdersExport($request->car, $request->status), $nama);
     }
 }
